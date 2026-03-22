@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commande - CODE & CONQUER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0f172a; --surface:#1e293b; --border:rgba(255,255,255,.14); --blue:#3b82f6; --text:#e2e8f0; --text-soft:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 20% 10%, rgba(59,130,246,.25), transparent 30%), linear-gradient(140deg,#0f172a,#050a15); color: var(--text); font-family:'Inter',sans-serif; }
+    .container { max-width: 900px; margin: 0 auto; padding:1rem; }
+    header { margin-bottom:1.2rem; }
+    h1 { font-size:clamp(1.6rem, 4vw, 2.4rem); }
+    p { color:var(--text-soft); }
+    .glass { border:1px solid var(--border); background:rgba(18, 35, 68, 0.6); backdrop-filter: blur(12px); border-radius:16px; box-shadow:0 24px 38px rgba(0,0,0,.5); padding:1rem; }
+    label { display:block; margin-top:0.8rem; font-weight:600; }
+    input, textarea, select { width: 100%; padding:0.65rem; margin-top:0.3rem; border-radius:10px; border:1px solid rgba(148,163,184,.4); background:#0f172a; color:#e2e8f0; }
+    .actions { margin-top:1rem; display:flex; gap:.65rem; flex-wrap:wrap; }
+    button { border:none; border-radius:12px; padding:0.7rem 1rem; color:#fff; background: linear-gradient(135deg,#3b82f6,#2563eb); font-weight:700; cursor:pointer; }
+    .note { font-size:0.95rem; color:var(--text-soft); margin-top:0.6rem; }
+    .pay-grid { margin-top: 1.3rem; display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:0.8rem; }
+    .payment-card { background:rgba(15,23,42,.54); border:1px solid var(--border); border-radius:14px; padding:0.8rem; }
+    .payment-card img { width:100%; height:40px; object-fit:contain; }
+    .whatsapp-float { position:fixed; right:16px; bottom:16px; width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(225deg,#25d366,#128c7e); border:2px solid rgba(255,255,255,0.2); box-shadow:0 14px 22px rgba(0,0,0,.35); }
+
+    @media (max-width:768px) {
+      .pay-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="page-title">Commande Application/Site</h1>
+      <p>Formulaire intelligent - s’adapte selon la source (app/site). Toutes les infos sont envoyées par WhatsApp au numéro +228 96 25 00 40.</p>
+    </header>
+
+    <main class="glass">
+      <form id="orderForm" onsubmit="return false;">
+        <label for="name">Nom complet *</label>
+        <input id="name" required />
+
+        <label for="email">Email (facultatif)</label>
+        <input id="email" type="email" />
+
+        <label for="contact">Contact (Téléphone/WhatsApp) *</label>
+        <input id="contact" type="tel" placeholder="+228 ..." required />
+
+        <label for="project">Nom du projet *</label>
+        <input id="project" required />
+
+        <label for="projectType">Type de projet *</label>
+        <select id="projectType" required>
+          <option value="Application">Application</option>
+          <option value="Site Web">Site Web</option>
+          <option value="Autre">Autre</option>
+        </select>
+
+        <label for="details">Suggestions et détails du projet *</label>
+        <textarea id="details" rows="5" required></textarea>
+
+        <div class="actions">
+          <button type="button" onclick="envoyerProjet()">Envoyer WhatsApp</button>
+          <button type="button" onclick="window.location='index.html'">Retour Accueil</button>
+        </div>
+      </form>
+
+      <div class="pay-grid">
+        <div class="payment-card"><strong>Moov Money</strong><img src="images/1774034560333.png" alt="Moov Money" /></div>
+        <div class="payment-card"><strong>T-Money (Flooz)</strong><img src="images/igg.png" alt="T-Money" /></div>
+      </div>
+
+      <p class="note">Astuce : si vous venez de la banque d'Apps, choisissez Application. Si vous venez de la banque de Sites, choisissez Site Web. <strong>Cette page s’adapte automatiquement via le paramètre ?type=app|site</strong>.</p>
+    </main>
+
+    <footer style="margin-top:1.3rem;text-align:center;color:var(--text-soft);padding:2rem 0;border-top:1px solid var(--border);">
+      <div class="social-links" style="display:flex;justify-content:center;gap:1rem;margin-bottom:1rem;">
+        <a href="#" style="color:var(--text-soft);font-size:1.5rem;transition:color 0.3s ease;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" style="color:var(--text-soft);font-size:1.5rem;transition:color 0.3s ease;" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color:var(--text-soft);font-size:1.5rem;transition:color 0.3s ease;" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" style="color:var(--text-soft);font-size:1.5rem;transition:color 0.3s ease;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/22896250040" style="color:var(--text-soft);font-size:1.5rem;transition:color 0.3s ease;" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <div style="margin:1.5rem 0;text-align:center;">
+        <span style="display:block;margin-bottom:0.75rem;color:var(--text-soft);font-size:0.85rem;font-weight:500;">Moyens de paiement acceptés :</span>
+        <div style="display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/visa.svg" alt="Visa" title="Visa" style="width:40px;height:25px;opacity:0.8;filter:brightness(0.8);">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mastercard.svg" alt="Mastercard" title="Mastercard" style="width:40px;height:25px;opacity:0.8;filter:brightness(0.8);">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg" alt="PayPal" title="PayPal" style="width:40px;height:25px;opacity:0.8;filter:brightness(0.8);">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/stripe.svg" alt="Stripe" title="Stripe" style="width:40px;height:25px;opacity:0.8;filter:brightness(0.8);">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/bitcoin.svg" alt="Bitcoin" title="Bitcoin" style="width:40px;height:25px;opacity:0.8;filter:brightness(0.8);">
+        </div>
+      </div>
+      Développeur : Johnson • CODE & CONQUER
+    </footer>
+  </div>
+
+  <a class="whatsapp-float" href="https://wa.me/22896250040" target="_blank" aria-label="WhatsApp">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" height="26" width="26" />
+  </a>
+
+  <script>
+    function setDynamicTitle() {
+      const params = new URLSearchParams(window.location.search);
+      const type = params.get('type');
+      const titleEl = document.getElementById('page-title');
+      if(!type) return;
+      if(type.toLowerCase().includes('app')) {
+        titleEl.textContent = 'Commande Application';
+        document.getElementById('projectType').value = 'Application';
+      } else if(type.toLowerCase().includes('site')) {
+        titleEl.textContent = 'Commande Site Web';
+        document.getElementById('projectType').value = 'Site Web';
+      }
+    }
+
+    function envoyerProjet() {
+      const nom = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const projet = document.getElementById('project').value.trim();
+      const type = document.getElementById('projectType').value;
+      const details = document.getElementById('details').value.trim();
+
+      if(!nom || !contact || !projet || !details) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return;
+      }
+
+      const message = `Salut Johnson ! Nouveau projet de ${nom} : ${type}. Détails : ${details}. Nom du projet : ${projet}. Contact : ${contact}${email ? ` / ${email}` : ''}`;
+      const url = `https://wa.me/22896250040?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    setDynamicTitle();
+  </script>
+</body>
+</html>

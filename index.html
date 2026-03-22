@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CODE & CONQUER - Agence digitale ultra-moderne spécialisée dans le développement d'applications et de sites web performants." />
+  <meta name="keywords" content="développement app, site web, agence digitale, design, UX/UI, e-commerce" />
+  <title>CODE & CONQUER - Agence Tech Innovante v2</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%233b82f6'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='60' font-family='Arial'>C</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=2">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #182339;
+      --text: #e2e8f0;
+      --text-soft: #94a3b8;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 25px 60px rgba(59, 130, 246, 0.3);
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-blue: linear-gradient(135deg, #3b82f6, #1e40af);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #1e293b;
+      --text-soft: #64748b;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --border: rgba(0, 0, 0, 0.1);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 25px 60px rgba(59, 130, 246, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(59,130,246,.2), transparent 30%),
+                  linear-gradient(135deg, #0f172a, #050a15);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: var(--blue); transition: color 0.3s ease; }
+
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+
+    header {
+      padding: 1rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: .03em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav {
+      gap: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      margin-left: 1rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface);
+      border-color: var(--blue);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient);
+      transform-origin: left;
+      z-index: 1000;
+    }
+
+    .burger-menu {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .burger-menu span {
+      width: 25px;
+      height: 3px;
+      background: var(--text);
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    .burger-menu.active span:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .burger-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger-menu.active span:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    nav.mobile-hidden {
+      display: none;
+    }
+
+    @media(max-width: 720px) {
+      .burger-menu { display: flex; }
+      nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); flex-direction: column; padding: 1rem; border-radius: 10px; margin-top: 1rem; box-shadow: var(--shadow); }
+      nav.mobile-hidden { display: flex; }
+    }
+
+    nav a {
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all .25s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #dbeafe;
+      position: relative;
+    }
+
+    nav a:hover { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,0.35); }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    .hero {
+      position: relative;
+      margin: 1rem 0 2rem;
+      padding: 2.7rem 1.2rem;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(15,23,42,0.75), rgba(5,10,21,0.72)), url('images/1774034560333.png') center/cover no-repeat;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      animation: fadeInUp 1.5s ease-out;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('images/1774034560333.png') center/cover no-repeat;
+      transform: translateY(var(--scroll-y, 0));
+      transition: transform 0.1s ease-out;
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      margin: 1rem 0 1.5rem;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary, .btn-secondary {
+      border-radius: 12px;
+      border: 1px solid rgba(59,130,246,.5);
+      padding: 0.78rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--gradient-blue);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(20, 50, 80, .65);
+      color: #bdcbe3;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-primary:hover::before { left: 100%; }
+
+    section {
+      margin-bottom: 2.1rem;
+      animation: fadeInUp 1s ease-out;
+      animation-fill-mode: both;
+    }
+
+    section:nth-child(odd) { animation-delay: 0.2s; }
+    section:nth-child(even) { animation-delay: 0.4s; }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #fff;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      text-align: center;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    .glass {
+      background: rgba(25, 41, 64, 0.44);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 1.15rem;
+    }
+
+    .grid { display: grid; gap: 1rem; }
+    .grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .grid-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+    .card {
+      border-radius: 16px;
+      padding: 1rem;
+      background: rgba(20, 30, 55, 0.72);
+      border: 1px solid var(--border);
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .card:hover::before { left: 100%; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59,130,246,.8);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p { color: var(--text-soft); font-size: 0.95rem; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: var(--gradient);
+      color: #fff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+    }
+
+    .testimonial {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(20, 30, 55, 0.72);
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial:hover { transform: translateY(-5px); }
+
+    .testimonial img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(238, 246, 255, .2);
+    }
+
+    .testimonial .quote { margin: 0; color: #e2e8f0; }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover { transform: scale(1.05); }
+
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      filter: saturate(1.06) brightness(1.05);
+      transition: transform .35s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.1); }
+
+    .gallery-item span {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0,0,0,.7);
+      background: rgba(0,0,0,0.5);
+      padding: 0.5rem;
+      border-radius: 8px;
+    }
+
+    .faq-helper { margin-top: 1rem; color: var(--text-soft); }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient);
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255,255,255,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    .whatsapp-float img { width: 25px; height: 25px; }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .newsletter {
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .newsletter h3 {
+      margin: 0 0 1rem;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .newsletter-form button {
+      padding: 0.75rem 1.5rem;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer-line { color: #ffffff; font-weight:600; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .social-links a {
+      color: var(--text-soft);
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover { color: var(--blue); }
+
+    .payment-methods {
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+
+    .payment-methods span {
+      display: block;
+      margin-bottom: 0.75rem;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .payment-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .payment-logos img {
+      width: 40px;
+      height: 25px;
+      opacity: 0.8;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      filter: brightness(0.8);
+    }
+
+    .payment-logos img:hover {
+      opacity: 1;
+      transform: scale(1.05);
+      filter: brightness(1);
+    }
+
+    [data-theme="light"] .payment-logos img {
+      filter: brightness(0.6);
+    }
+
+    [data-theme="light"] .payment-logos img:hover {
+      filter: brightness(0.8);
+    }
+
+    @media(max-width: 960px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 720px) {
+      header { flex-direction: column; row-gap: 0.8rem; align-items: flex-start; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 1.5rem; }
+      nav a { font-size: 0.82rem; }
+    }
+
+    @media(max-width: 520px) {
+      .hero h1 { font-size: 1.9rem; }
+      .hero p { font-size: 0.95rem; }
+    }
+
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(59,130,246,0.3);
+      border-top: 3px solid var(--blue);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .blog-hero {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .blog-hero img {
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .blog-hero img:hover {
+      transform: scale(1.02);
+    }
+
+    .blog-content h3 {
+      color: var(--text);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .blog-content p {
+      color: var(--text-soft);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .blog-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .blog-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .blog-card img {
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .blog-card h4 {
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .blog-card p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .blog-meta-small {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .blog-meta-small span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    @media(max-width: 768px) {
+      .blog-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .blog-hero img {
+        order: -1;
+        height: 200px;
+      }
+
+      .blog-meta {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+  <div class="wrapper">
+    <header>
+      <div class="logo">CODE & CONQUER</div>
+      <nav id="navMenu">
+        <a href="#hero">Accueil</a>
+        <a href="#services">Nos Services</a>
+        <a href="#temoignages">Témoignages</a>
+        <a href="#banque-apps">Banque d'Apps</a>
+        <a href="#banque-sites">Banque de Sites</a>
+        <a href="#blog">Blog Tech</a>
+        <a href="#commande">Commande</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" title="Changer de thème">
+        <i class="fas fa-moon"></i>
+      </button>
+      <div class="burger-menu" id="burgerMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>Le Leader de la Technologie</h1>
+        <p>Agence digitale ultra-moderne, créant des applications performantes, des sites web impactants et des expériences en ligne premium. Design Apple/SaaS, UI glassmorphisme, animations subtiles et performance native.</p>
+        <a class="btn-primary" href="#services">Découvrir nos services</a>
+        <a class="btn-secondary" href="commande.html?type=site" style="margin-left:0.8rem">Demande de commande</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Nos Services</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge">App</span>
+          <h3><i class="fas fa-mobile-alt"></i> Développement d'applications</h3>
+          <p>Interfaces mobiles et web, e-commerce, gestion de livraison, tracking, automatisation et synchronisation API.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Site web</span>
+          <h3><i class="fas fa-globe"></i> Banque de sites pro</h3>
+          <p>Vitrine, portfolio, blog, e-commerce, SEO friendly, CMS léger et supports multilingues.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Automatisation</span>
+          <h3><i class="fas fa-cogs"></i> Consulting & UX/UI</h3>
+          <p>Analyse produit, identité visuelle, stratégie de marque, UX retouché et conversion maximale.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="temoignages">
+      <h2>Témoignages Clients</h2>
+      <div id="testimonials" class="grid grid-2"></div>
+    </section>
+
+    <section id="banque-apps">
+      <h2>Banque d'Apps</h2>
+      <p class="faq-helper">Cliquez sur une maquette pour l'ouvrir dans un nouvel onglet.</p>
+      <div class="grid grid-3" id="apps-gallery"></div>
+    </section>
+
+    <section id="banque-sites">
+      <h2>Banque de Sites</h2>
+      <p class="faq-helper">Galerie de sites web professionnels prêts à personnaliser.</p>
+      <div class="grid grid-3" id="sites-gallery"></div>
+    </section>
+
+    <section id="blog">
+      <h2>Blog Tech</h2>
+      <p class="faq-helper">Découvrez nos derniers articles sur les technologies, tendances et bonnes pratiques du développement.</p>
+      <div class="blog-hero">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Blog Tech - Technologies modernes" style="width:100%;height:300px;object-fit:cover;border-radius:12px;margin-bottom:2rem;">
+        <div class="blog-content">
+          <h3>Les Tendances Tech 2026</h3>
+          <p>Découvrez les technologies qui façonneront l'avenir du développement web et mobile cette année.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar"></i> Mars 2026</span>
+            <span><i class="fas fa-user"></i> CODE & CONQUER</span>
+            <span><i class="fas fa-tag"></i> Tendances</span>
+          </div>
+          <a href="#" class="btn-secondary" style="margin-top:1rem;">Lire l'article</a>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:2rem;">
+        <article class="card blog-card">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=400&q=80" alt="React Development" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">
+          <h4>React 19 : Nouveautés</h4>
+          <p>Explorez les nouvelles fonctionnalités de React 19 et leur impact sur le développement moderne.</p>
+          <div class="blog-meta-small">
+            <span><i class="fas fa-calendar"></i> Fév 2026</span>
+          </div>
+        </article>
+        <article class="card blog-card">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80" alt="AI Integration" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">
+          <h4>IA dans les Applications</h4>
+          <p>Comment intégrer l'intelligence artificielle dans vos applications mobiles et web.</p>
+          <div class="blog-meta-small">
+            <span><i class="fas fa-calendar"></i> Jan 2026</span>
+          </div>
+        </article>
+        <article class="card blog-card">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Performance Web" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">
+          <h4>Optimisation Performance</h4>
+          <p>Techniques avancées pour améliorer les performances de vos applications web.</p>
+          <div class="blog-meta-small">
+            <span><i class="fas fa-calendar"></i> Déc 2025</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="commande" class="glass">
+      <h2>Page de Commande</h2>
+      <p>Remplissez le formulaire dédié pour automatiquement ouvrir WhatsApp avec un message formaté.</p>
+      <div class="grid grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <h3>Moyens de paiement acceptés</h3>
+          <p>Moov Money, T-Money (Flooz). Paiement local et sécurisé + suivi instantané.</p>
+          <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.8rem;">
+            <img src="https://via.placeholder.com/96x32?text=Moov+Money" alt="Moov Money" style="width:96px;height:32px; object-fit:contain; border-radius:8px;"/>
+            <img src="https://via.placeholder.com/96x32?text=T-Money" alt="T-Money" style="width:96px;height:32px; object-fit:contain; border-radius:8px;"/>
+          </div>
+          <p class="faq-helper" style="margin-top:0.8rem;">Contact sur WhatsApp : +228 96 25 00 40. Paiement en plusieurs étapes possible.</p>
+        </div>
+        <div class="card">
+          <h3> Soumettre un projet </h3>
+          <form id="quickOrderForm" onsubmit="return false;">
+            <label>Nom complet *</label>
+            <input type="text" id="txtName" required style="width:100%;margin:0.3rem 0 0.9rem;padding:0.6rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;" />
+            <label>Email (facultatif)</label>
+            <input type="email" id="txtEmail" style="width:100%;margin:0.3rem 0 0.9rem;padding:0.6rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;" />
+            <label>Contact (Téléphone/WhatsApp) *</label>
+            <input type="tel" id="txtContact" required placeholder="+228 ..." style="width:100%;margin:0.3rem 0 0.9rem;padding:0.6rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;" />
+            <label>Nom du projet *</label>
+            <input type="text" id="txtProjectName" required style="width:100%;margin:0.3rem 0 0.9rem;padding:0.6rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;" />
+            <label>Type de projet *</label>
+            <select id="selProjectType" style="width:100%;margin:0.3rem 0 0.9rem;padding:0.65rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;">
+              <option value="Application">Application</option>
+              <option value="Site Web">Site Web</option>
+              <option value="Autre">Autre</option>
+            </select>
+            <label>Suggestions et détails du projet *</label>
+            <textarea id="txtNotes" required rows="4" style="width:100%;margin:0.3rem 0 0.9rem;padding:0.65rem;border-radius:10px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;"></textarea>
+            <button class="btn-primary" onclick="envoyerProjet()" style="width:100%;">Envoyer sur WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="newsletter">
+        <h3>Restez informé</h3>
+        <p>Inscrivez-vous à notre newsletter pour recevoir les dernières actualités tech et offres exclusives.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Votre email" required>
+          <button type="submit">S'inscrire</button>
+        </form>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/22896250040" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <div class="payment-methods">
+        <span>Moyens de paiement acceptés :</span>
+        <div class="payment-logos">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/visa.svg" alt="Visa" title="Visa">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mastercard.svg" alt="Mastercard" title="Mastercard">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg" alt="PayPal" title="PayPal">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/stripe.svg" alt="Stripe" title="Stripe">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/bitcoin.svg" alt="Bitcoin" title="Bitcoin">
+        </div>
+      </div>
+      <p class="footer-line">Développeur : Johnson • CODE & CONQUER</p>
+      <p>2026 © CODE & CONQUER - Tous droits réservés. | <a href="#commande">Contactez-nous</a></p>
+    </footer>
+  </div>
+
+  <a class="whatsapp-float" href="https://wa.me/22896250040" target="_blank" aria-label="Contact WhatsApp">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    const témoignages = [
+      { name: 'Amélie K.', text: 'Réactivité incroyable et produit final impressionnant !', img: 'https://i.pravatar.cc/100?img=12', role: 'CEO, TechStart' },
+      { name: 'Samuel D.', text: 'Nous avons doublé notre conversion après la refonte. Merci CODE & CONQUER.', img: 'https://i.pravatar.cc/100?img=36', role: 'Directeur Marketing' },
+      { name: 'Kossi T.', text: 'Application design et UX parfaits, tout est fluide.', img: 'https://i.pravatar.cc/100?img=44', role: 'Développeur Freelance' },
+      { name: 'Leila G.', text: 'Un service haut de gamme, délai respecté, support réactif.', img: 'https://i.pravatar.cc/100?img=51', role: 'Entrepreneur' },
+      { name: 'Marc L.', text: 'Innovation et créativité au rendez-vous. Hautement recommandé !', img: 'https://i.pravatar.cc/100?img=68', role: 'CTO, InnovTech' },
+      { name: 'Sophie B.', text: 'Ils ont transformé notre vision en réalité digitale parfaite.', img: 'https://i.pravatar.cc/100?img=25', role: 'Fondatrice Startup' }
+    ];
+
+    function initTestimonials() {
+      const target = document.getElementById('testimonials');
+      target.innerHTML = '';
+      témoignages.forEach(t => {
+        const card = document.createElement('article');
+        card.className = 'card testimonial';
+        card.innerHTML = `<img src="${t.img}" alt="${t.name}"><div><p class="quote">\"${t.text}\"</p><small style='color:#9fb0c9;'>${t.name} - ${t.role}</small></div>`;
+        target.appendChild(card);
+      });
+    }
+
+    const banqueApps = [
+      { title: 'E-commerce Mobile', src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80' },
+      { title: 'App Livraison', src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Gestion Projets', src: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Finance Mobile', src: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Marketplace', src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80' },
+      { title: 'SaaS Admin', src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const banqueSites = [
+      { title: 'Vitrine Corporate', src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Portfolio Design', src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Blog Tech', src: 'https://images.unsplash.com/photo-1486312338219-ce68e2c6f44d?auto=format&fit=crop&w=800&q=80' },
+      { title: 'E-Commerce Pro', src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80' },
+      { title: 'SaaS Landing', src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Agence Web', src: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function buildGallery(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      items.forEach(item => {
+        const el = document.createElement('figure');
+        el.className = 'gallery-item';
+        el.innerHTML = `<img src="${item.src}" alt="${item.title}"><span>${item.title}</span>`;
+        el.onclick = () => window.open(item.src, '_blank');
+        container.appendChild(el);
+      });
+    }
+
+    function envoyerProjet() {
+      const name = document.getElementById('txtName').value.trim();
+      const email = document.getElementById('txtEmail').value.trim();
+      const contact = document.getElementById('txtContact').value.trim();
+      const project = document.getElementById('txtProjectName').value.trim();
+      const type = document.getElementById('selProjectType').value;
+      const details = document.getElementById('txtNotes').value.trim();
+
+      if (!name || !contact || !project || !details) {
+        alert('Merci de remplir tous les champs requis.');
+        return;
+      }
+
+      const msg = `Salut Johnson ! Nouveau projet de ${name} : ${type}.\nNom du projet : ${project}.\nContact : ${contact}${email ? ' / ' + email : ''}.\nDétails : ${details}`;
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/22896250040?text=${encoded}`, '_blank');
+    }
+
+    function fillTypeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const queryType = params.get('type');
+      if(queryType) {
+        const select = document.getElementById('selProjectType');
+        if(select) {
+          const option = Array.from(select.options).find(o => o.value.toLowerCase().includes(queryType.toLowerCase()));
+          if(option) select.value = option.value;
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hide loading screen
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 1000);
+
+      initTestimonials();
+      buildGallery(banqueApps, 'apps-gallery');
+      buildGallery(banqueSites, 'sites-gallery');
+      fillTypeFromUrl();
+
+      // Theme toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const currentTheme = localStorage.getItem('theme') || 'dark';
+
+      if (currentTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'light') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+          themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+
+      // Scroll progress
+      const scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset;
+        const docHeight = document.body.offsetHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        scrollProgress.style.transform = `scaleX(${scrollPercent / 100})`;
+      });
+
+      // Parallax effect
+      window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        const rate = scrolled * -0.5;
+        hero.style.setProperty('--scroll-y', `${rate}px`);
+      });
+
+      // Burger menu
+      const burgerMenu = document.getElementById('burgerMenu');
+      const navMenu = document.getElementById('navMenu');
+
+      burgerMenu.addEventListener('click', () => {
+        burgerMenu.classList.toggle('active');
+        navMenu.classList.toggle('mobile-hidden');
+      });
+
+      // Scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+      });
+
+      // Smooth scrolling for nav links
+      document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          burgerMenu.classList.remove('active');
+          navMenu.classList.add('mobile-hidden');
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Newsletter form
+      const newsletterForm = document.querySelector('.newsletter-form');
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector('input').value;
+        if (email) {
+          alert('Merci pour votre inscription ! Vous recevrez bientôt nos actualités.');
+          newsletterForm.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
